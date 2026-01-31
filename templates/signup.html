@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You Can - إنشاء حساب جديد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style_signup.css">
+</head>
+<body>
+
+    <div class="main-container">
+        <img src="/static/images/logo_my project.jpg" alt="You Can Logo" class="logo">
+        <h2 class="page-title">إنشاء حساب جديد</h2>
+
+        <form id="signupForm" method="POST" action="/signup">
+
+            <div class="row-two-columns">
+                <div class="input-group">
+                    <label for="firstName" class="input-label">الاسم الأول *</label>
+                    <input type="text" name="firstName" class="input-field" required placeholder="مثال: محمد">
+                </div>
+                <div class="input-group">
+                    <label for="lastName" class="input-label">اسم العائلة *</label>
+                    <input type="text" name="lastName" class="input-field" required placeholder="مثال: أحمد">
+                </div>
+            </div>
+
+            <div class="row-two-columns">
+                 <div class="input-group">
+                    <label for="birthDate" class="input-label">تاريخ الميلاد *</label>
+                    <input type="date" name="birthDate" class="input-field" required>
+                </div>
+                <div class="input-group">
+                    <label for="regionSelect" class="input-label">المنطقة / الدولة *</label>
+                    <select id="regionSelect" name="region" class="input-field" required>
+                        <option value="" disabled selected>اختر منطقتك</option>
+                        <option value="sa">المملكة العربية السعودية</option>
+                        <option value="eg">مصر</option>
+                        <option value="ae">الإمارات العربية المتحدة</option>
+                        <option value="jo">الأردن</option>
+                        <option value="other">أخرى</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="signupEmail" class="input-label">البريد الإلكتروني *</label>
+                <input type="email" name="signupEmail" class="input-field" required placeholder="wwwnamexx@gmail.com">
+                <div id="signupEmailError" class="error-message">يرجى إدخال بريد إلكتروني صحيح.</div>
+            </div>
+
+            <div class="input-group">
+                <label for="signupPassword" class="input-label">كلمة السر *</label>
+                <div class="input-wrapper-relative">
+                    <input type="password" name="signupPassword" class="input-field password-type" required placeholder="********">
+                    <button type="button" id="toggleSignupPassword" class="toggle-password" tabindex="-1">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <div class="password-check-hint" id="signupPasswordHint">
+                    يجب أن تكون 6 أحرف على الأقل وتحتوي على أحرف وأرقام.
+                </div>
+            </div>
+
+            <button type="submit" class="btn-main">إنشاء الحساب</button>
+
+            <div class="bottom-link">
+               لديك حساب بالفعل؟ <a href="{{ url_for('login') }}">سجل دخولك هنا</a>
+            </div>
+        </form>
+    </div>
+
+   <script src="/static/js/js_signup.js"></script>
+
+</body>
+</html>

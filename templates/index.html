@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You Can - تمكين وإبداع</title>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style_index.css">
+
+
+</head>
+<body>
+
+    <header class="header">
+     <div class="container">
+        <nav class="navbar">
+            <div class="logo">
+                <img src="/static/images/logo_my project.jpg" alt="You Can Logo" class="logo-img">
+                <span class="logo-text">You <span>Can</span></span>
+            </div>
+
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <ul class="nav-links" id="nav-list">
+                <li class="btn-group">
+                    {% if current_user.is_authenticated %}
+                        <div class="user-nav">
+                            <span class="welcome-msg" style="margin-left: 10px; font-weight: bold;">
+                          <i class="fas fa-user-circle"></i>
+                         <span data-lang-ar="مرحباً، " data-lang-en="Welcome, ">مرحباً، </span>
+                            {{ current_user.first_name }}
+                         </span>
+                            <a href="{{ url_for('logout') }}" class="btn btn-secondary" data-lang-ar="تسجيل الخروج" data-lang-en="Logout">تسجيل الخروج</a>
+                        </div>
+                    {% else %}
+                        <a href="/login" class="btn btn-primary" data-lang-ar="تسجيل الدخول" data-lang-en="Log In">تسجيل الدخول</a>
+                        <a href="/signup" class="btn btn-secondary" data-lang-ar="إنشاء حساب" data-lang-en="Sign Up">إنشاء حساب</a>
+                    {% endif %}
+                </li>
+                <li><a href="#home" data-lang-ar="الرئيسية" data-lang-en="Home">الرئيسية</a></li>
+                <li><a href="#companies-section" data-lang-ar="فرص العمل" data-lang-en="Job Opportunities">فرص العمل</a></li>
+                <li><a href="#doctors-section" data-lang-ar="الدعم النفسي" data-lang-en="Psychological Support">الدعم النفسي</a></li>
+            </ul>
+
+            <button id="langToggle" class="language-toggle">
+                <i class="fas fa-globe"></i>
+            </button>
+        </nav>
+     </div>
+    </header>
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="text-content">
+                <h2 data-lang-ar="هنا تبدأ فرصتك الحقيقية" data-lang-en="Your Real Opportunity Starts Here">
+                    هنا تبدأ فرصتك الحقيقية
+                </h2>
+
+                <p data-lang-ar="شركاؤك في بناء مستقبل أكثر استقلالية"
+                    data-lang-en="Your Partners in Building a More Independent Future" style="color: var(--color-primary-blue); font-size: 1.5rem; font-weight: 700;">
+                    شركاؤك في بناء مستقبل أكثر استقلالية
+                </p>
+                <span class="site-name">you can</span>
+
+                <p data-lang-ar="هو موقع يهدف إلى تمكين ذوي الاحتياجات الخاصة من الوصول إلى فرص عمل مناسبة. يمكن للمستخدم من خلال قسم الشركات إيجاد الوظائف المتاحة التي تناسبه، مع دعم نفسي من فريق الأطباء المتخصصين، وتواصل مباشر، بالإضافة إلى أدوات عملية لتسهيل تقديم الطلبات وإنشاء السيرة الذاتية بشكل احترافي. هدفنا توفير بيئة متكاملة تُمكّن الجميع من النجاح والمشاركة الفعّالة في سوق العمل."
+                    data-lang-en="It is a platform aiming to empower people with special needs to access suitable employment opportunities. Through the companies section, users can find available jobs that suit them, with psychological support from a team of specialized doctors, direct communication, in addition to practical tools to facilitate applying for jobs and creating a professional resume. Our goal is to provide an integrated environment that enables everyone to succeed and actively participate in the job market.">
+                    هو موقع يهدف إلى تمكين ذوي الاحتياجات الخاصة من الوصول إلى فرص عمل مناسبة. يمكن للمستخدم من خلال قسم الشركات إيجاد الوظائف المتاحة التي تناسبه، مع دعم نفسي من فريق الأطباء المتخصصين، وتواصل مباشر، بالإضافة إلى أدوات عملية لتسهيل تقديم الطلبات وإنشاء السيرة الذاتية بشكل احترافي. هدفنا توفير بيئة متكاملة تُمكّن الجميع من النجاح والمشاركة الفعّالة في سوق العمل.
+                </p>
+
+                <a href="#ai-chat-section" class="btn btn-hero">
+                    <span class="arrow-icon">←</span>
+                    <span data-lang-ar="لنبدأ" data-lang-en="Let's Start">لنبدأ</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctors-section" class="main-content">
+    <div class="container">
+        <h2 class="section-title" data-lang-ar="فريق الأطباء المتخصصين" data-lang-en="Specialized Medical Team">فريق الأطباء المتخصصين</h2>
+        <div class="feature-cards">
+            {% for doctor in doctors %}
+            <div class="feature-card">
+                <i class="{{ doctor.icon_class }}"></i>
+                <h4 data-lang-ar="{{ doctor.name_ar }}" data-lang-en="{{ doctor.name_en }}">{{ doctor.name_ar }}</h4>
+                <p data-lang-ar="{{ doctor.specialty_ar }}" data-lang-en="{{ doctor.specialty_en }}">{{ doctor.specialty_ar }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+    <section id="companies-section" class="main-content">
+        <div class="container">
+            <h2 class="section-title" data-lang-ar="الشركات وفرص العمل المتاحة" data-lang-en="Available Companies and Jobs">الشركات وفرص العمل المتاحة</h2>
+            <div class="feature-cards">
+                {% for company in companies %}
+                <div class="feature-card">
+                    <i class="fas fa-building"></i>
+                    <h4 data-lang-ar="{{ company.name_ar }}" data-lang-en="{{ company.name_en }}">{{ company.name_ar }}</h4>
+                    <p data-lang-ar="{{ company.jobs_ar }}" data-lang-en="{{ company.jobs_en }}">{{ company.jobs_ar }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section id="ai-chat-section" class="chat-section" style="margin-bottom: 100px;">
+        <div class="container">
+            <h2 class="section-title" data-lang-ar="المساعد الذكي" data-lang-en="AI Assistant">المساعد الذكي</h2>
+
+            {% if current_user.is_authenticated %}
+                <div class="chat-container">
+                    <h3 data-lang-ar="🤖 مساعدك الذكي You Can AI" data-lang-en="🤖 Your Smart Assistant You Can AI">
+                🤖 مساعدك الذكي You Can AI
+            </h3>
+            <p data-lang-ar="أجب عن بعض الأسئلة ليتم تحليل حالتك، تحضير سيرتك الذاتية، ومطابقتك مع فرص العمل المناسبة." data-lang-en="Answer a few questions to analyze your condition, prepare your CV, and match you with suitable job opportunities.">
+                أجب عن بعض الأسئلة ليتم تحليل حالتك، تحضير سيرتك الذاتية، ومطابقتك مع فرص العمل المناسبة.
+            </p>
+            <a href="{{ url_for('profile', start_chat=1) }}" class="btn-main" style="text-decoration: none;" data-lang-ar="ابدأ المحادثة الآن" data-lang-en="start chat now" >
+              <i class="fas fa-comments"></i>  ابدأ المحادثة الآن
+            </a>
+                </div>
+            {% else %}
+                <div class="login-prompt" style="text-align: center; padding: 40px; border: 2px dashed #ccc; border-radius: 15px; background: #fdfdfd;">
+                    <i class="fas fa-lock" style="font-size: 3rem; color: #007bff; margin-bottom: 20px;"></i>
+                    <h3 data-lang-ar="يرجى تسجيل الدخول للوصول إلى المساعد الذكي" data-lang-en="Please log in to access the AI Assistant">يرجى تسجيل الدخول للوصول إلى المساعد الذكي</h3>
+                    <p data-lang-ar="هذه الميزة متاحة فقط لأعضاء مجتمعنا لمساعدتهم في التوظيف." data-lang-en="This feature is only available to our community members to help with hiring.">هذه الميزة متاحة فقط لأعضاء مجتمعنا لمساعدتهم في التوظيف.</p>
+                    <a href="{{ url_for('login') }}" class="btn btn-primary" style="margin-top: 15px; display: inline-block;" data-lang-ar="تسجيل الدخول الآن" data-lang-en="sign in now">تسجيل الدخول الآن</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-logo-text">You <span>Can</span></h3>
+                    <p class="footer-desc" data-lang-ar="منصة متكاملة لتمكين ذوي الاحتياجات الخاصة من دخول سوق العمل بثقة، مع توفير الدعم النفسي والمهني اللازم."
+                       data-lang-en="An integrated platform to empower people with special needs to enter the job market with confidence, providing necessary psychological and professional support.">
+                        منصة متكاملة لتمكين ذوي الاحتياجات الخاصة من دخول سوق العمل بثقة، مع توفير الدعم النفسي والمهني اللازم.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-heading" data-lang-ar="روابط سريعة" data-lang-en="Quick Links">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home" data-lang-ar="الرئيسية" data-lang-en="Home">الرئيسية</a></li>
+                        <li><a href="#companies-section" data-lang-ar="فرص العمل" data-lang-en="Job Opportunities">فرص العمل</a></li>
+                        <li><a href="#doctors-section" data-lang-ar="الأطباء والدعم" data-lang-en="Doctors & Support">الأطباء والدعم</a></li>
+                        <li><a href="#ai-chat-section" data-lang-ar="المساعد الذكي" data-lang-en="AI Assistant">المساعد الذكي</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-heading" data-lang-ar="تواصل معنا" data-lang-en="Contact Us">تواصل معنا</h4>
+                    <p style="margin-bottom: 15px; color:#ccc;" data-lang-ar="نحن هنا لمساعدتك على مدار الساعة." data-lang-en="We are here to help you around the clock.">نحن هنا لمساعدتك على مدار الساعة.</p>
+
+                    <div class="social-icons">
+                        <a href="https://wa.me/0997097249" target="_blank" class="social-icon whatsapp" title="Whatsapp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" target="_blank" class="social-icon facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" target="_blank" class="social-icon linkedin" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p data-lang-ar="&copy; 2025 You Can. جميع الحقوق محفوظة." data-lang-en="&copy; 2025 You Can. All Rights Reserved.">
+                    &copy; 2025 You Can. جميع الحقوق محفوظة.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="/static/js/js_index.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You Can - تسجيل الدخول</title>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css">
+    <link rel="stylesheet" href="/static/css/style_login.css">
+
+</head>
+<body>
+
+    <div class="main-container">
+        <img src="/static/images/logo_my project.jpg" alt="You Can Logo" class="logo">
+        <h2 class="page-title">تسجيل الدخول</h2>
+
+        <form id="loginForm" method="POST" action="/login">
+
+            <div class="toggle-option">
+                <button type="button" class="toggle-btn active" id="btnEmail">
+                    <i class="fas fa-envelope"></i> البريد الإلكتروني
+                </button>
+                <button type="button" class="toggle-btn" id="btnPhone">
+                    <i class="fas fa-phone"></i> رقم الهاتف
+                </button>
+            </div>
+
+            <div class="input-group" id="emailInputGroup">
+                <label for="emailInput" class="input-label">البريد الإلكتروني</label>
+                <input type="email" name="email" id="emailInput" class="input-field" placeholder="wwwnamexx@gmail.com">
+                <div id="emailError" class="error-message">صيغة البريد الإلكتروني غير صحيحة.</div>
+            </div>
+
+            <div class="input-group" id="phoneInputGroup" style="display: none;">
+                <label for="phoneInput" class="input-label">رقم الهاتف</label>
+                <input type="tel" name="phone" id="phoneInput" class="input-field" placeholder="ادخل رقم هاتفك">
+                <div id="phoneError" class="error-message">رقم الهاتف غير صحيح، تأكد من اختيار الدولة.</div>
+            </div>
+
+            <div class="input-group">
+                <label for="passwordInput" class="input-label">كلمة السر</label>
+                <div class="input-wrapper-relative">
+                    <input type="password" name="password" id="passwordInput" class="input-field password-type" placeholder="********">
+                    <button type="button" id="togglePassword" class="toggle-password" tabindex="-1">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+
+                <div class="password-check-hint" id="passwordHint">
+                    يجب أن تحتوي كلمة السر على أحرف وأرقام معاً.
+                </div>
+            </div>
+
+            <button type="submit" class="btn-main">دخول</button>
+
+           <div class="bottom-link">
+               ليس لديك حساب؟ <a href="{{ url_for('signup') }}">أنشئ حساب جديد الآن</a>
+           </div>
+        </form>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js"></script>
+    <script src="/static/js/js_login.js"></script>
+
+
+</body>
+</html>
